@@ -1,13 +1,4 @@
 {
   "name": "testStudio",
-  "displayName": "testStudio",
-  "expo": {
-    "name": "testStudio",
-    "slug": "teststudio",
-    "platforms": ["web"],
-    "web": {
-      "bundler": "metro",
-      "output": "single"
-    }
-  }
+  "displayName": "testStudio"
 }
