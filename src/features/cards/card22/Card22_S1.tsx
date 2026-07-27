@@ -1,12 +1,28 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ActionButton from '../../../components/common/ActionButton';
 import { RootStackParamList } from '../../../navigation/types';
 import { Colors, Spacing, Radius, FontSize, FontWeight, Shadows } from '../../../theme';
 
-const OPTIONS = Array.from({ length: 100 }, (_, i) => `Option ${i + 1}`);
+// 100 unique lorem-ipsum words, each longer than 5 characters.
+const OPTIONS = [
+  'Accusamus', 'Accusantium', 'Adipiscing', 'Aliquam', 'Aliquid', 'Aperiam', 'Architecto',
+  'Asperiores', 'Aspernatur', 'Assumenda', 'Beatae', 'Blanditiis', 'Cillum', 'Commodi',
+  'Consectetur', 'Consequatur', 'Consequuntur', 'Corporis', 'Corrupti', 'Cumque', 'Cupiditate',
+  'Debitis', 'Delectus', 'Deleniti', 'Deserunt', 'Dignissimos', 'Distinctio', 'Dolore', 'Dolorem',
+  'Doloremque', 'Dolores', 'Doloribus', 'Dolorum', 'Ducimus', 'Eiusmod', 'Eligendi', 'Eveniet',
+  'Excepturi', 'Exercitationem', 'Expedita', 'Explicabo', 'Facere', 'Facilis', 'Fugiat',
+  'Impedit', 'Incididunt', 'Inventore', 'Itaque', 'Labore', 'Laboriosam', 'Laborum', 'Laudantium',
+  'Libero', 'Magnam', 'Maiores', 'Maxime', 'Minima', 'Molestiae', 'Molestias', 'Mollitia',
+  'Necessitatibus', 'Nesciunt', 'Nostrum', 'Numquam', 'Occaecati', 'Officia', 'Officiis',
+  'Pariatur', 'Perferendis', 'Perspiciatis', 'Placeat', 'Possimus', 'Praesentium', 'Provident',
+  'Quaerat', 'Quibusdam', 'Quidem', 'Quisquam', 'Ratione', 'Recusandae', 'Reiciendis', 'Repellat',
+  'Repellendus', 'Reprehenderit', 'Repudiandae', 'Sapiente', 'Similique', 'Soluta', 'Suscipit',
+  'Tempora', 'Tempore', 'Tempus', 'Veniam', 'Veritatis', 'Voluptas', 'Voluptate', 'Voluptatem',
+  'Voluptates', 'Voluptatibus', 'Voluptatum',
+];
 
 const Card22_S1 = () => {
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
@@ -45,13 +61,10 @@ const Card22_S1 = () => {
 
       {open ? (
         <View style={s.listBox}>
-          <FlatList
-            testID="c22-options"
-            data={OPTIONS}
-            keyExtractor={o => o}
-            showsVerticalScrollIndicator
-            renderItem={({ item, index }) => (
+          <ScrollView testID="c22-options" showsVerticalScrollIndicator>
+            {OPTIONS.map((item, index) => (
               <TouchableOpacity
+                key={item}
                 testID={`c22-option-${index + 1}`}
                 style={s.option}
                 onPress={() => selectOption(item)}
@@ -60,8 +73,8 @@ const Card22_S1 = () => {
                 <Text style={[s.optionText, item === selected && s.optionSelected]}>{item}</Text>
                 {item === selected ? <Text style={s.check}>✓</Text> : null}
               </TouchableOpacity>
-            )}
-          />
+            ))}
+          </ScrollView>
         </View>
       ) : (
         <View style={s.footer}>
