@@ -23,6 +23,7 @@ jobs:
                   gradle-version: wrapper
 
             - name: Build with Gradle
+              working-directory: android
               run: ./gradlew build
 
             - name: Upload build artifacts
