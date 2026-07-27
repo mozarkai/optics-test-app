@@ -1,0 +1,14 @@
+name: Tag Release
+
+on:
+    push:
+        tags: ['v*']
+
+jobs:
+    build:
+        uses: ./.github/workflows/reusable-build.yml
+
+    release:
+        needs: build
+        uses: ./.github/workflows/reusable-release.yml
+        secrets: inherit
