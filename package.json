@@ -8,7 +8,7 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "postversion": "react-native-version"
+    "postversion": "react-native-version --legacy"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
