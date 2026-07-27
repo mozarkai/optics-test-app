@@ -33,7 +33,7 @@ jobs:
 
             - name: Build with Gradle
               working-directory: android
-              run: ./gradlew build
+              run: ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
 
             - name: Upload build artifacts
               uses: actions/upload-artifact@v7
