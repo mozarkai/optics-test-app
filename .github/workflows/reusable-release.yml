@@ -1,0 +1,32 @@
+name: Reusable Release
+
+on:
+    workflow_call:
+
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            -   name: Download all artifacts
+                uses: actions/download-artifact@v8
+                with:
+                    pattern: android-*
+                    path: release-artifacts
+                    merge-multiple: true
+
+            -   name: Create GitHub Release
+                env:
+                    GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                    TAG: ${{ github.ref_name }}
+                run: |
+                    # Create draft release with version tag
+                    gh release create "$TAG" --title "$TAG" --draft
+
+                    # Upload all artifacts to the release
+                    find release-artifacts -type f | while read file; do
+                      echo "Uploading $file to the release..."
+                      gh release upload "$TAG" "$file"
+                    done
