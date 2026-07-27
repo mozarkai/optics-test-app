@@ -44,5 +44,6 @@ jobs:
             - name: Upload build artifacts
               uses: actions/upload-artifact@v7
               with:
+                  name: android-release-apks
                   path: android/app/build/outputs/apk/**/*.apk
 
