@@ -82,6 +82,18 @@ You've successfully run and modified your React Native App. :partying_face:
 - If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
 - If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
 
+# Bumping the app version
+
+This project uses [`react-native-version`](https://www.npmjs.com/package/react-native-version) to keep `package.json`, Android (`versionName`/`versionCode`), and iOS (`MARKETING_VERSION`/`CURRENT_PROJECT_VERSION`) in sync.
+
+To bump the version, run:
+
+```sh
+npm version patch   # or: minor / major
+```
+
+This updates `package.json`, creates a version commit and git tag (`npm version`'s default behavior), then automatically triggers the `postversion` script (`react-native-version`), which propagates the new version into `android/app/build.gradle` and `ios/testStudio.xcodeproj/project.pbxproj` and **amends** the version commit and tag to include those native changes.
+
 # Troubleshooting
 
 If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
