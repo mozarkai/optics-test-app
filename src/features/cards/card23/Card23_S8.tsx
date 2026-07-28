@@ -9,7 +9,7 @@ const { SecureScreen } = NativeModules;
 
 // Android: real FLAG_SECURE via a small native module (see android/.../SecureScreenModule.kt).
 // iOS has no equivalent screenshot-blocking API pre-iOS 17 — renders without enforcement.
-const Card23_S9 = () => {
+const Card23_S8 = () => {
   const [completed, setCompleted] = useState(false);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ const Card23_S9 = () => {
       <View style={s.body}>
         <Text style={s.sensitive}>🔒 Sensitive Content</Text>
       </View>
-      <ActionButton label="Continue →" testID="c23-s9-continue" onPress={() => setCompleted(true)} />
+      <ActionButton label="Continue →" testID="c23-s8-continue" onPress={() => setCompleted(true)} />
     </SafeAreaView>
   );
 };
@@ -51,4 +51,4 @@ const s = StyleSheet.create({
   sensitive: { fontSize: FontSize['2xl'], fontWeight: FontWeight.bold, color: Colors.textPrimary },
 });
 
-export default Card23_S9;
+export default Card23_S8;

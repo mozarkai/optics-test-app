@@ -15,7 +15,7 @@ import Card5_S2 from '../card5/Card5_S2';
 import Card8_S1 from '../card8/Card8_S1';
 import Card8_S2 from '../card8/Card8_S2';
 import Card22_S1 from '../card22/Card22_S1';
-import Card23_S9 from '../card23/Card23_S9';
+import Card23_S8 from '../card23/Card23_S8';
 
 const createConfigScreen = (config: typeof cfg[keyof typeof cfg]) => () => <CardScreen config={config} />;
 const createSuccessScreen = (title: string, message: string) => () => (
@@ -129,9 +129,8 @@ export const Card23_S4 = createConfigScreen(cfg.card23_s4);
 export const Card23_S5 = createConfigScreen(cfg.card23_s5);
 export const Card23_S6 = createConfigScreen(cfg.card23_s6);
 export const Card23_S7 = createConfigScreen(cfg.card23_s7);
-export const Card23_S8 = createConfigScreen(cfg.card23_s8);
-// Card23_S9 is unique (native FLAG_SECURE handling) — imported from file
-export { Card23_S9 };
+// Card23_S8 is unique (native FLAG_SECURE handling) — imported from file
+export { Card23_S8 };
 
 export const CARD_SCREEN_COMPONENTS = {
   Card1_S1,
@@ -188,5 +187,4 @@ export const CARD_SCREEN_COMPONENTS = {
   Card23_S6,
   Card23_S7,
   Card23_S8,
-  Card23_S9,
 } as const;

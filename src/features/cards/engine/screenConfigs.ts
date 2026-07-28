@@ -434,7 +434,7 @@ export const card21_s2: ScreenConfig = {
 };
 
 // ─── Card 23 — Press Element ─────────────────────────────────────────────────
-// Stage 9 (secure screen) is a unique card — see src/features/cards/card23/Card23_S9.tsx
+// Stage 9 (secure screen) is a unique card — see src/features/cards/card23/Card23_S8.tsx
 export const card23_s1: ScreenConfig = {
   heading: 'Press Element — Index Disambiguation',
   hint: 'Tap the 3rd NEXT button (index 2).',
@@ -444,29 +444,20 @@ export const card23_s1: ScreenConfig = {
 };
 
 export const card23_s2: ScreenConfig = {
-  heading: 'Press Element — Misleading Buttons',
-  hint: 'One button is the real SUBMIT. Others differ in color, size, or spacing.',
-  sections: [
-    { label: 'Find the real SUBMIT', content: { type: 'misleading_buttons', label: 'SUBMIT', count: 5, correctIndex: 3, testIDPrefix: 'c23-s2' } },
-  ],
-  cta: { label: 'Continue →', testID: 'c23-s2-next', route: 'Card23_S3' },
-};
-
-export const card23_s3: ScreenConfig = {
   heading: 'Press Element — AOI Scoping',
   hint: 'Tap the TARGET only inside the highlighted AOI.',
   sections: [
-    { label: 'AOI Region', content: { type: 'aoi_focus', label: 'TARGET', testIDPrefix: 'c23-s3', total: 9, targetIndex: 4, aoi: { x: 98, y: 88, width: 92, height: 64 }, onCorrect: 'Card23_S4' } },
+    { label: 'AOI Region', content: { type: 'aoi_focus', label: 'TARGET', testIDPrefix: 'c23-s2', total: 9, targetIndex: 4, aoi: { x: 98, y: 88, width: 92, height: 64 }, onCorrect: 'Card23_S3' } },
   ],
 };
 
-export const card23_s4: ScreenConfig = {
+export const card23_s3: ScreenConfig = {
   heading: 'Press Element — Checkbox & Radio',
   hint: 'Check the required box and select the correct radio option, then continue.',
   sections: [
     { label: 'Checkbox & Radio Controls', content: {
       type: 'checkbox_radio',
-      testIDPrefix: 'c23-s4',
+      testIDPrefix: 'c23-s3',
       checkboxes: [
         { id: 'terms', label: 'I agree to the terms' },
         { id: 'updates', label: 'Send me updates' },
@@ -477,18 +468,18 @@ export const card23_s4: ScreenConfig = {
       ],
       requiredCheckboxIds: ['terms'],
       requiredRadioId: 'pro',
-      onComplete: 'Card23_S5',
+      onComplete: 'Card23_S4',
     } },
   ],
 };
 
-export const card23_s5: ScreenConfig = {
+export const card23_s4: ScreenConfig = {
   heading: 'Press Element — Icon Match',
   hint: 'Tap the icon that matches the one shown above (no text labels — forces image matching).',
   sections: [
     { label: 'Icon-Only Buttons', content: {
       type: 'icon_match',
-      testIDPrefix: 'c23-s5',
+      testIDPrefix: 'c23-s4',
       targetIconName: 'heart',
       icons: [
         { id: 'star', iconName: 'star' },
@@ -498,31 +489,31 @@ export const card23_s5: ScreenConfig = {
         { id: 'settings', iconName: 'settings' },
       ],
       correctId: 'heart',
-      onCorrect: 'Card23_S6',
+      onCorrect: 'Card23_S5',
     } },
   ],
 };
 
-export const card23_s6: ScreenConfig = {
+export const card23_s5: ScreenConfig = {
   heading: 'Press Element — Multi-Tap / Repeat',
   hint: 'Tap the button 5 times to continue.',
   sections: [
-    { label: 'Repeat Counter', content: { type: 'multi_tap', label: 'Tap 5×', requiredTaps: 5, testID: 'c23-s6-tap-btn', onComplete: 'Card23_S7' } },
+    { label: 'Repeat Counter', content: { type: 'multi_tap', label: 'Tap 5×', requiredTaps: 5, testID: 'c23-s5-tap-btn', onComplete: 'Card23_S6' } },
+  ],
+};
+
+export const card23_s6: ScreenConfig = {
+  heading: 'Press Element — Offset-Sensitive Zone',
+  hint: 'Only the highlighted corner of this box counts as a correct press.',
+  sections: [
+    { label: 'Offset Zone', content: { type: 'offset_zone', testID: 'c23-s6-zone', size: 220, hotspot: { x: 160, y: 10, width: 50, height: 50 }, onCorrect: 'Card23_S7', wrongMessage: 'Tap only inside the highlighted corner.' } },
   ],
 };
 
 export const card23_s7: ScreenConfig = {
-  heading: 'Press Element — Offset-Sensitive Zone',
-  hint: 'Only the highlighted corner of this box counts as a correct press.',
-  sections: [
-    { label: 'Offset Zone', content: { type: 'offset_zone', testID: 'c23-s7-zone', size: 220, hotspot: { x: 160, y: 10, width: 50, height: 50 }, onCorrect: 'Card23_S8', wrongMessage: 'Tap only inside the highlighted corner.' } },
-  ],
-};
-
-export const card23_s8: ScreenConfig = {
   heading: 'Press Element — OCR vs Accessibility Mismatch',
   hint: 'The visible text and the accessibility label deliberately differ.',
   sections: [
-    { label: 'Mismatched Labels', content: { type: 'text_mismatch', visibleText: 'CANCEL', accessibleText: 'SUBMIT', testID: 'c23-s8-btn', onPress: 'Card23_S9' } },
+    { label: 'Mismatched Labels', content: { type: 'text_mismatch', visibleText: 'CANCEL', accessibleText: 'SUBMIT', testID: 'c23-s7-btn', onPress: 'Card23_S8' } },
   ],
 };

@@ -112,7 +112,6 @@ export type RootStackParamList = {
   Card23_S6: undefined;
   Card23_S7: undefined;
   Card23_S8: undefined;
-  Card23_S9: undefined;
 };
 
 // ── Route prop helpers ────────────────────────────────────────────────────────
