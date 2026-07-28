@@ -15,6 +15,7 @@ import Card5_S2 from '../card5/Card5_S2';
 import Card8_S1 from '../card8/Card8_S1';
 import Card8_S2 from '../card8/Card8_S2';
 import Card22_S1 from '../card22/Card22_S1';
+import Card23_S9 from '../card23/Card23_S9';
 
 const createConfigScreen = (config: typeof cfg[keyof typeof cfg]) => () => <CardScreen config={config} />;
 const createSuccessScreen = (title: string, message: string) => () => (
@@ -120,6 +121,18 @@ export const Card22_S2 = () => {
   return <SuccessScreen title="Option Selected!" message={`You picked "${option}" from the long dropdown.`} />;
 };
 
+// ── Card 23 — Press Element ───────────────────────────────────────────────────
+export const Card23_S1 = createConfigScreen(cfg.card23_s1);
+export const Card23_S2 = createConfigScreen(cfg.card23_s2);
+export const Card23_S3 = createConfigScreen(cfg.card23_s3);
+export const Card23_S4 = createConfigScreen(cfg.card23_s4);
+export const Card23_S5 = createConfigScreen(cfg.card23_s5);
+export const Card23_S6 = createConfigScreen(cfg.card23_s6);
+export const Card23_S7 = createConfigScreen(cfg.card23_s7);
+export const Card23_S8 = createConfigScreen(cfg.card23_s8);
+// Card23_S9 is unique (native FLAG_SECURE handling) — imported from file
+export { Card23_S9 };
+
 export const CARD_SCREEN_COMPONENTS = {
   Card1_S1,
   Card1_S2,
@@ -167,4 +180,13 @@ export const CARD_SCREEN_COMPONENTS = {
   Card21_S2,
   Card22_S1,
   Card22_S2,
+  Card23_S1,
+  Card23_S2,
+  Card23_S3,
+  Card23_S4,
+  Card23_S5,
+  Card23_S6,
+  Card23_S7,
+  Card23_S8,
+  Card23_S9,
 } as const;

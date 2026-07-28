@@ -155,6 +155,50 @@ export type InputVariationsConfig = {
   validate?: boolean;
 };
 
+export type CheckboxRadioConfig = {
+  type: 'checkbox_radio';
+  testIDPrefix: string;
+  checkboxes: Array<{ id: string; label: string }>;
+  radioOptions: Array<{ id: string; label: string }>;
+  requiredCheckboxIds: string[];
+  requiredRadioId: string;
+  onComplete: string; // route name
+};
+
+export type IconMatchConfig = {
+  type: 'icon_match';
+  testIDPrefix: string;
+  targetIconName: string;
+  icons: Array<{ id: string; iconName: string }>;
+  correctId: string;
+  onCorrect: string; // route name
+};
+
+export type MultiTapConfig = {
+  type: 'multi_tap';
+  label: string;
+  requiredTaps: number;
+  testID: string;
+  onComplete: string; // route name
+};
+
+export type OffsetZoneConfig = {
+  type: 'offset_zone';
+  testID: string;
+  size: number;
+  hotspot: { x: number; y: number; width: number; height: number };
+  onCorrect: string; // route name
+  wrongMessage: string;
+};
+
+export type TextMismatchConfig = {
+  type: 'text_mismatch';
+  visibleText: string;
+  accessibleText: string;
+  testID: string;
+  onPress: string; // route name
+};
+
 export type SectionConfig = {
   label: string;
   content: ContentConfig;
@@ -177,7 +221,12 @@ export type ContentConfig =
   | AoiFocusConfig
   | CombinedScrollConfig
   | DrmSimulationConfig
-  | InputVariationsConfig;
+  | InputVariationsConfig
+  | CheckboxRadioConfig
+  | IconMatchConfig
+  | MultiTapConfig
+  | OffsetZoneConfig
+  | TextMismatchConfig;
 
 export type ScreenConfig = {
   heading: string;
