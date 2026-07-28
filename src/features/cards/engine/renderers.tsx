@@ -7,7 +7,9 @@ import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet, Alert,
   FlatList, ActivityIndicator, TextInput, ScrollView, Keyboard,
+  GestureResponderEvent,
 } from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation, NavigationProp } from '@react-navigation/native';
 import { RootStackParamList } from '../../../navigation/types';
 import { Colors, Spacing, Radius, FontSize, FontWeight } from '../../../theme';
@@ -19,6 +21,8 @@ import type {
   RandomLayoutConfig, MisleadingButtonsConfig, LagButtonConfig,
   OcrCalibrationConfig, AoiFocusConfig, CombinedScrollConfig,
   DrmSimulationConfig, InputVariationsConfig,
+  CheckboxRadioConfig, IconMatchConfig, MultiTapConfig,
+  OffsetZoneConfig, TextMismatchConfig,
 } from './types';
 
 // ─── Shared nav helper ────────────────────────────────────────────────────────
@@ -50,7 +54,7 @@ export const RenderTapTarget = ({ cfg }: { cfg: TapTargetConfig }) => {
   const nav = useNav();
   const handle = (i: number) => {
     if (i === cfg.correctIndex) nav.navigate(cfg.onCorrect as any);
-    else Alert.alert('Wrong!', cfg.wrongMessage);
+    else Alert.alert('Wrong!', `${cfg.wrongMessage}\n\nYou tapped index ${i} (testID: ${cfg.testIDPrefix}-${i}).`);
   };
   return (
     <View style={s.grid}>
@@ -639,6 +643,170 @@ export const RenderInputVariations = ({ cfg }: { cfg: InputVariationsConfig }) =
   );
 };
 
+// ─── Checkbox & Radio ─────────────────────────────────────────────────────────
+export const RenderCheckboxRadio = ({ cfg }: { cfg: CheckboxRadioConfig }) => {
+  const nav = useNav();
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [radioSelected, setRadioSelected] = useState<string | null>(null);
+
+  const toggleCheckbox = (id: string) => {
+    setChecked(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+
+  const complete = () => {
+    const checkboxesOk = cfg.requiredCheckboxIds.every(id => checked.has(id));
+    const radioOk = radioSelected === cfg.requiredRadioId;
+    if (checkboxesOk && radioOk) {
+      nav.navigate(cfg.onComplete as any);
+    } else {
+      Alert.alert('Incomplete', 'Check the required boxes and select the correct radio option.');
+    }
+  };
+
+  return (
+    <View>
+      <View style={s.checkboxGroup}>
+        {cfg.checkboxes.map(cb => {
+          const isChecked = checked.has(cb.id);
+          return (
+            <TouchableOpacity
+              key={cb.id}
+              testID={`${cfg.testIDPrefix}-checkbox-${cb.id}`}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: isChecked }}
+              style={s.checkboxRow}
+              onPress={() => toggleCheckbox(cb.id)}
+            >
+              <View style={[s.checkboxBox, isChecked && s.checkboxBoxChecked]}>
+                {isChecked ? <Text style={s.checkboxMark}>✓</Text> : null}
+              </View>
+              <Text style={s.checkboxLabel}>{cb.label}</Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <View style={s.radioGroup}>
+        {cfg.radioOptions.map(opt => {
+          const isSelected = radioSelected === opt.id;
+          return (
+            <TouchableOpacity
+              key={opt.id}
+              testID={`${cfg.testIDPrefix}-radio-${opt.id}`}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: isSelected }}
+              style={s.radioRow}
+              onPress={() => setRadioSelected(opt.id)}
+            >
+              <View style={[s.radioCircle, isSelected && s.radioCircleSelected]} />
+              <Text style={s.checkboxLabel}>{opt.label}</Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <TouchableOpacity testID={`${cfg.testIDPrefix}-continue`} style={s.checkboxContinueBtn} onPress={complete}>
+        <Text style={s.checkboxContinueText}>Continue</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+// ─── Icon Match (image-detection strategy) ───────────────────────────────────
+export const RenderIconMatch = ({ cfg }: { cfg: IconMatchConfig }) => {
+  const nav = useNav();
+  const handlePress = (id: string) => {
+    if (id === cfg.correctId) nav.navigate(cfg.onCorrect as any);
+    else Alert.alert('Wrong icon', 'That icon does not match the target shown above.');
+  };
+  return (
+    <View>
+      <View style={s.iconTargetBox}>
+        <Ionicons name={cfg.targetIconName} size={40} color={Colors.primary} />
+        <Text style={s.iconTargetHint}>Tap the matching icon below</Text>
+      </View>
+      <View style={s.iconGrid}>
+        {cfg.icons.map(icon => (
+          // Intentionally no text/accessibilityLabel — forces image-template-matching strategy.
+          <TouchableOpacity
+            key={icon.id}
+            testID={`${cfg.testIDPrefix}-${icon.id}`}
+            style={s.iconBtn}
+            onPress={() => handlePress(icon.id)}
+          >
+            <Ionicons name={icon.iconName} size={32} color={Colors.textPrimary} />
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
+  );
+};
+
+// ─── Multi-Tap / Repeat ───────────────────────────────────────────────────────
+export const RenderMultiTap = ({ cfg }: { cfg: MultiTapConfig }) => {
+  const nav = useNav();
+  const [taps, setTaps] = useState(0);
+
+  const handlePress = () => {
+    const next = taps + 1;
+    setTaps(next);
+    if (next >= cfg.requiredTaps) nav.navigate(cfg.onComplete as any);
+  };
+
+  return (
+    <View>
+      <Text style={s.multiTapCount}>{taps} / {cfg.requiredTaps} taps</Text>
+      <TouchableOpacity testID={cfg.testID} style={s.multiTapBtn} onPress={handlePress}>
+        <Text style={s.multiTapBtnText}>{cfg.label}</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+// ─── Offset-Sensitive Zone ────────────────────────────────────────────────────
+export const RenderOffsetZone = ({ cfg }: { cfg: OffsetZoneConfig }) => {
+  const nav = useNav();
+  const handlePress = (e: GestureResponderEvent) => {
+    const { locationX, locationY } = e.nativeEvent;
+    const inside =
+      locationX >= cfg.hotspot.x && locationX <= cfg.hotspot.x + cfg.hotspot.width &&
+      locationY >= cfg.hotspot.y && locationY <= cfg.hotspot.y + cfg.hotspot.height;
+    if (inside) nav.navigate(cfg.onCorrect as any);
+    else Alert.alert('Wrong spot', cfg.wrongMessage);
+  };
+  return (
+    <TouchableOpacity
+      testID={cfg.testID}
+      style={[s.offsetZone, { width: cfg.size, height: cfg.size }]}
+      onPress={handlePress}
+      activeOpacity={0.85}
+    >
+      <View
+        pointerEvents="none"
+        style={[s.offsetHotspot, { left: cfg.hotspot.x, top: cfg.hotspot.y, width: cfg.hotspot.width, height: cfg.hotspot.height }]}
+      />
+      <Text style={s.offsetHint}>Tap the marked corner only</Text>
+    </TouchableOpacity>
+  );
+};
+
+// ─── OCR vs Accessibility Mismatch ───────────────────────────────────────────
+export const RenderTextMismatch = ({ cfg }: { cfg: TextMismatchConfig }) => {
+  const nav = useNav();
+  return (
+    <TouchableOpacity
+      testID={cfg.testID}
+      accessibilityLabel={cfg.accessibleText}
+      style={s.mismatchBtn}
+      onPress={() => nav.navigate(cfg.onPress as any)}
+    >
+      <Text style={s.mismatchBtnText}>{cfg.visibleText}</Text>
+    </TouchableOpacity>
+  );
+};
+
 // ─── Styles ───────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
   // TextBlock
@@ -772,4 +940,38 @@ const s = StyleSheet.create({
   inputValidateBtn: { marginTop: Spacing.sm, backgroundColor: Colors.primary, borderRadius: Radius.md, padding: Spacing.md, alignItems: 'center' },
   inputValidateText: { color: Colors.white, fontWeight: FontWeight.bold },
   inputError: { color: Colors.error, fontSize: FontSize.sm },
+
+  // Checkbox & Radio
+  checkboxGroup: { gap: Spacing.sm, marginBottom: Spacing.base },
+  checkboxRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  checkboxBox: { width: 24, height: 24, borderRadius: Radius.sm, borderWidth: 2, borderColor: Colors.border, alignItems: 'center', justifyContent: 'center' },
+  checkboxBoxChecked: { backgroundColor: Colors.primary, borderColor: Colors.primary },
+  checkboxMark: { color: Colors.white, fontWeight: FontWeight.bold, fontSize: FontSize.sm },
+  checkboxLabel: { fontSize: FontSize.base, color: Colors.textPrimary },
+  radioGroup: { gap: Spacing.sm, marginBottom: Spacing.base },
+  radioRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+  radioCircle: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: Colors.border },
+  radioCircleSelected: { borderColor: Colors.primary, backgroundColor: Colors.primary },
+  checkboxContinueBtn: { backgroundColor: Colors.primary, borderRadius: Radius.xl, padding: Spacing.md, alignItems: 'center' },
+  checkboxContinueText: { color: Colors.white, fontWeight: FontWeight.bold, fontSize: FontSize.base },
+
+  // Icon Match
+  iconTargetBox: { alignItems: 'center', marginBottom: Spacing.lg, gap: Spacing.xs },
+  iconTargetHint: { fontSize: FontSize.sm, color: Colors.textSecondary },
+  iconGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.md, justifyContent: 'center' },
+  iconBtn: { width: 64, height: 64, borderRadius: Radius.md, backgroundColor: Colors.backgroundCard, borderWidth: 1, borderColor: Colors.border, alignItems: 'center', justifyContent: 'center' },
+
+  // Multi-Tap
+  multiTapCount: { fontSize: FontSize.lg, fontWeight: FontWeight.bold, color: Colors.textPrimary, marginBottom: Spacing.md, textAlign: 'center' },
+  multiTapBtn: { backgroundColor: Colors.primary, borderRadius: Radius.xl, padding: Spacing.xl, alignItems: 'center' },
+  multiTapBtnText: { color: Colors.white, fontWeight: FontWeight.bold, fontSize: FontSize.lg },
+
+  // Offset Zone
+  offsetZone: { backgroundColor: Colors.backgroundCard, borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.lg, alignSelf: 'center', position: 'relative', alignItems: 'center', justifyContent: 'center' },
+  offsetHotspot: { position: 'absolute', backgroundColor: 'rgba(102,126,234,0.25)', borderWidth: 2, borderColor: Colors.primary, borderRadius: Radius.sm },
+  offsetHint: { fontSize: FontSize.sm, color: Colors.textSecondary },
+
+  // OCR/Accessibility Mismatch
+  mismatchBtn: { backgroundColor: Colors.primary, borderRadius: Radius.xl, padding: Spacing.base, alignItems: 'center' },
+  mismatchBtnText: { color: Colors.white, fontWeight: FontWeight.bold, fontSize: FontSize.lg },
 });

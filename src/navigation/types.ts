@@ -102,6 +102,17 @@ export type RootStackParamList = {
   // ── Card 22 — Long Dropdown ──────────────────────────────────────────────
   Card22_S1: undefined;
   Card22_S2: { option: string };
+
+  // ── Card 23 — Press Element ──────────────────────────────────────────────
+  Card23_S1: undefined;
+  Card23_S2: undefined;
+  Card23_S3: undefined;
+  Card23_S4: undefined;
+  Card23_S5: undefined;
+  Card23_S6: undefined;
+  Card23_S7: undefined;
+  Card23_S8: undefined;
+  Card23_S9: undefined;
 };
 
 // ── Route prop helpers ────────────────────────────────────────────────────────

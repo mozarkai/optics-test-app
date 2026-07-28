@@ -19,6 +19,8 @@ import {
   RenderRandomLayout, RenderMisleadingButtons, RenderLagButton,
   RenderOcrCalibration, RenderAoiFocus, RenderCombinedScroll,
   RenderDrmSimulation, RenderInputVariations,
+  RenderCheckboxRadio, RenderIconMatch, RenderMultiTap,
+  RenderOffsetZone, RenderTextMismatch,
 } from './renderers';
 
 // ─── Content dispatcher ───────────────────────────────────────────────────────
@@ -41,6 +43,11 @@ const Content = ({ cfg }: { cfg: ContentConfig }) => {
     case 'combined_scroll':   return <RenderCombinedScroll cfg={cfg} />;
     case 'drm_simulation':    return <RenderDrmSimulation cfg={cfg} />;
     case 'input_variations':  return <RenderInputVariations cfg={cfg} />;
+    case 'checkbox_radio':    return <RenderCheckboxRadio cfg={cfg} />;
+    case 'icon_match':        return <RenderIconMatch cfg={cfg} />;
+    case 'multi_tap':         return <RenderMultiTap cfg={cfg} />;
+    case 'offset_zone':       return <RenderOffsetZone cfg={cfg} />;
+    case 'text_mismatch':     return <RenderTextMismatch cfg={cfg} />;
     default:                  return null;
   }
 };
